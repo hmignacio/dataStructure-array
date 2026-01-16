@@ -129,79 +129,6 @@ public class DataStructures {
         System.out.println("Stock deleted successfully.");
     }
         
-    public static void editStock(Path filePath, String engineNumber) {
-
-        Scanner scanner = new Scanner(System.in);
-
-        for (int i = 0; i < rowCount; i++) {
-            if (csvData[i][3].equals(engineNumber)) {
-
-                System.out.print("New Date: ");
-                csvData[i][0] = scanner.nextLine();
-
-                System.out.print("New Stock Status: ");
-                csvData[i][1] = scanner.nextLine();
-
-                System.out.print("New Brand: ");
-                csvData[i][2] = scanner.nextLine();
-
-                System.out.print("New Purchase Status: ");
-                csvData[i][4] = scanner.nextLine();
-
-                System.out.println("Stock updated successfully.");
-                return;
-                }
-            }
-
-        rewriteCSV(filePath);
-        System.out.println("Stock not found.");
-    }
-    
-    public static void sortByBrand() {
-
-        for (int i = 0; i < rowCount - 1; i++) {
-            for (int j = 0; j < rowCount - i - 1; j++) {
-
-                if (csvData[j][2].compareToIgnoreCase(csvData[j + 1][2]) > 0) {
-
-                    // Swap entire rows
-                    String[] temp = csvData[j];
-                    csvData[j] = csvData[j + 1];
-                    csvData[j + 1] = temp;
-                }
-            }
-        }
-
-        System.out.println("Inventory sorted by brand.");
-    }
-    
-    public static void hashStock(String engineNumber) {
-
-        int hashSize = 100;
-        String[][] hashTable = new String[hashSize][5];
-
-        // Insert data into hash table
-        for (int i = 0; i < rowCount; i++) {
-            int hashIndex = Math.abs(csvData[i][3].hashCode()) % hashSize;
-            hashTable[hashIndex] = csvData[i];
-        }
-
-        int searchIndex = Math.abs(engineNumber.hashCode()) % hashSize;
-
-        if (hashTable[searchIndex] != null &&
-            hashTable[searchIndex][3].equals(engineNumber)) {
-
-            System.out.println("Stock found via hashing:");
-            for (String value : hashTable[searchIndex]) {
-                System.out.print(value + "\t");
-            }
-            System.out.println();
-
-        } else {
-            System.out.println("Stock not found in hash table.");
-        }
-    }
-    
     public static void rewriteCSV(Path filePath) {
 
         try (BufferedWriter bw = new BufferedWriter(
@@ -256,10 +183,7 @@ public class DataStructures {
             System.out.println("[1] PRINT Inventory \n");
             System.out.println("[2] ADD stock \n");
             System.out.println("[3] DELETE stock \n");
-            System.out.println("[4] EDIT stock \n");
-            System.out.println("[5] SORT stock \n");
-            System.out.println("[6] HASH stock \n");
-            System.out.println("[7] Exit");
+            System.out.println("[4] Exit");
         
             Scanner scanner = new Scanner(System.in);
             String option;
@@ -277,21 +201,7 @@ public class DataStructures {
                 System.out.print("Enter Engine Number to delete: ");
                 deleteStock(csvFilePath, scanner.nextLine());
             }
-
-            if (option.equals("4")) {
-                System.out.print("Enter Engine Number to edit: ");
-                editStock(csvFilePath, scanner.nextLine());
-            }
-
-            if (option.equals("5")) {
-                sortByBrand();
-            }
-
-            if (option.equals("6")) {
-                System.out.print("Enter Engine Number to search: ");
-                hashStock(scanner.nextLine());
-            }
-            if(option.equals("7")){
+            if(option.equals("4")){
                 cont = false;
             }
 
