@@ -16,6 +16,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Arrays;
 import java.util.Scanner;
 
 public class DataStructures {
@@ -225,7 +226,27 @@ public class DataStructures {
             System.out.println("Error rewriting CSV: " + e.getMessage());
         }
     }
+    
+    public static void showMergeArray() {
 
+        int[] array1 = {1, 2, 3};
+        int[] array2 = {4, 5, 6};
+
+        // Create a new array with size = sum of both arrays
+        int[] mergedArray = new int[array1.length + array2.length];
+
+        // Copy elements of array1
+        for (int i = 0; i < array1.length; i++) {
+            mergedArray[i] = array1[i];
+        }
+
+        // Copy elements of array2
+        for (int i = 0; i < array2.length; i++) {
+            mergedArray[array1.length + i] = array2[i];
+        }
+
+        System.out.println("Merged Array: " + Arrays.toString(mergedArray));
+    }
 
 
     // Method to print contents of the 2D array
@@ -259,7 +280,8 @@ public class DataStructures {
             System.out.println("[4] EDIT stock \n");
             System.out.println("[5] SORT stock \n");
             System.out.println("[6] HASH stock \n");
-            System.out.println("[7] Exit");
+            System.out.println("[7] Show MERGE \n");
+            System.out.println("[8] Exit");
         
             Scanner scanner = new Scanner(System.in);
             String option;
@@ -292,6 +314,9 @@ public class DataStructures {
                 hashStock(scanner.nextLine());
             }
             if(option.equals("7")){
+                showMergeArray();
+            }
+            if(option.equals("8")){
                 cont = false;
             }
 
