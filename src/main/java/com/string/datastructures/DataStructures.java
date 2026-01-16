@@ -175,32 +175,6 @@ public class DataStructures {
         System.out.println("Inventory sorted by brand.");
     }
     
-    public static void hashStock(String engineNumber) {
-
-        int hashSize = 100;
-        String[][] hashTable = new String[hashSize][5];
-
-        // Insert data into hash table
-        for (int i = 0; i < rowCount; i++) {
-            int hashIndex = Math.abs(csvData[i][3].hashCode()) % hashSize;
-            hashTable[hashIndex] = csvData[i];
-        }
-
-        int searchIndex = Math.abs(engineNumber.hashCode()) % hashSize;
-
-        if (hashTable[searchIndex] != null &&
-            hashTable[searchIndex][3].equals(engineNumber)) {
-
-            System.out.println("Stock found via hashing:");
-            for (String value : hashTable[searchIndex]) {
-                System.out.print(value + "\t");
-            }
-            System.out.println();
-
-        } else {
-            System.out.println("Stock not found in hash table.");
-        }
-    }
     
     public static void rewriteCSV(Path filePath) {
 
@@ -258,8 +232,7 @@ public class DataStructures {
             System.out.println("[3] DELETE stock \n");
             System.out.println("[4] EDIT stock \n");
             System.out.println("[5] SORT stock \n");
-            System.out.println("[6] HASH stock \n");
-            System.out.println("[7] Exit");
+            System.out.println("[6] Exit");
         
             Scanner scanner = new Scanner(System.in);
             String option;
@@ -286,12 +259,7 @@ public class DataStructures {
             if (option.equals("5")) {
                 sortByBrand();
             }
-
-            if (option.equals("6")) {
-                System.out.print("Enter Engine Number to search: ");
-                hashStock(scanner.nextLine());
-            }
-            if(option.equals("7")){
+            if(option.equals("6")){
                 cont = false;
             }
 
